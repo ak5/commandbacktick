@@ -40,9 +40,8 @@ final class Shortcut {
         active = false
     }
     static var commandHeld: Bool {
-        CGEventSource.flagsState(.combinedSessionState).contains(.maskCommand) ||
-            CGEventSource.keyState(.hidSystemState, key: CGKeyCode(kVK_Command)) ||
-            CGEventSource.keyState(.hidSystemState, key: CGKeyCode(kVK_RightCommand))
+        // A session-wide flag can outlast the physical Command hold.
+        CGEventSource.flagsState(.hidSystemState).contains(.maskCommand)
     }
     static var escapeHeld: Bool { CGEventSource.keyState(.hidSystemState, key: CGKeyCode(kVK_Escape)) }
     deinit { stop() }
